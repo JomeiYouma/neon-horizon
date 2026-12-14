@@ -1,17 +1,11 @@
 import * as THREE from 'three'
 import Stats from 'three/addons/libs/stats.module.js';
 
-/**
- * Internal datas
- */
-
-// Window sizes
 const sizes = {
     width: window.innerWidth,
     height: window.innerHeight
 }
 
-// background color
 const backgroundColor = 0x000000;
 
 let canvas, scene, camera, renderer, 
@@ -25,19 +19,12 @@ let canvas, scene, camera, renderer,
  */
 export const init = (prod=false)=>{
 
-  // Scene
   scene = new THREE.Scene();
 
-  /**
-   * Camera
-   */
   camera = new THREE.PerspectiveCamera(75, sizes.width / sizes.height);
   camera.position.z = 3;
   scene.add(camera);
 
-  /**
-   * Renderer
-   */
   renderer = new THREE.WebGLRenderer({
     antialias: true
   })
@@ -45,7 +32,6 @@ export const init = (prod=false)=>{
   renderer.setSize( sizes.width, sizes.height );
   renderer.setClearColor( backgroundColor, 1 );
 
-  // Canvas
   canvas = renderer.domElement;
 
   document.body.appendChild(canvas);
@@ -53,7 +39,6 @@ export const init = (prod=false)=>{
   prepare_responsive();
 
   if(prod === false){
-    // Stats
     stats = new Stats();
     document.body.appendChild( stats.dom );
   }
@@ -74,11 +59,9 @@ export const init = (prod=false)=>{
  */
 export const run = (animate, render = ()=> renderer.render( scene, camera ))=>{
 
-  // Timer
   timer = new THREE.Timer();
   timer.connect( document );
 
-  // Animation loop
   renderer.setAnimationLoop( ()=>{
 
     timer.update();
@@ -92,25 +75,18 @@ export const run = (animate, render = ()=> renderer.render( scene, camera ))=>{
 } 
 
 /**
- * PRIVATE FUNCTIONS
- */
-
-/**
  * Make the renderer and camera responsive to window resize
  */
 const prepare_responsive = ()=>{
 
   window.addEventListener('resize', () =>
   {
-      // Update sizes
       sizes.width = window.innerWidth;
       sizes.height = window.innerHeight;
 
-      // Update camera
       camera.aspect = sizes.width / sizes.height;
       camera.updateProjectionMatrix();
 
-      // Update renderer
       renderer.setSize(sizes.width, sizes.height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   });
